@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contagem Regressiva</title>
+  <style>
+    :root {
+      --bg-color: transparent;
+      --text-color: #222222;
+      --font-size: 28px;
+      --font-family: Arial, sans-serif;
+      --spacing: 14px;
+      --transition: 0.4s;
+    }
+    body {
+      margin: 0;
+      background: var(--bg-color);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-family);
+    }
+    .countdown {
+      display: flex;
+      gap: var(--spacing);
+      color: var(--text-color);
+      font-size: var(--font-size);
+      white-space: nowrap;
+    }
+    .countdown span {
+      display: flex;
+      align-items: center;
+    }
+    .countdown b {
+      min-width: 36px;
+      text-align: center;
+      display: inline-block;
+      transition: all var(--transition) ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="countdown">
+    <span><b id="months">00</b>m</span>
+    <span><b id="weeks">00</b>w</span>
+    <span><b id="days">00</b>d</span>
+    <span><b id="hours">00</b>h</span>
+    <span><b id="minutes">00</b>m</span>
+    <span><b id="seconds">00</b>s</span>
+  </div>
+  <script>
+    const targetDate = new Date("2026-06-20T16:00:00").getTime();
+    const second = 1000, minute = second*60, hour = minute*60, day = hour*24, week = day*7, month = day*30;
+    function updateCountdown(){
+      const now = new Date().getTime();
+      let diff = targetDate - now;
+      if(diff<0) diff=0;
+      const months=Math.floor(diff/month); diff%=month;
+      const weeks=Math.floor(diff/week); diff%=week;
+      const days=Math.floor(diff/day); diff%=day;
+      const hours=Math.floor(diff/hour); diff%=hour;
+      const minutes=Math.floor(diff/minute); diff%=minute;
+      const seconds=Math.floor(diff/second);
+      setVal("months",months); setVal("weeks",weeks); setVal("days",days);
+      setVal("hours",hours); setVal("minutes",minutes); setVal("seconds",seconds);
+    }
+    function setVal(id,val){
+      const el=document.getElementById(id);
+      const v=val.toString().padStart(2,"0");
+      if(el.innerText!==v){
+        el.style.transform="translateY(-4px)";
+        el.style.opacity="0.6";
+        setTimeout(()=>{el.innerText=v;el.style.transform="translateY(0)";el.style.opacity="1";},150);
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+  </script>
+</body>
+</html>
